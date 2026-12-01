@@ -108,7 +108,7 @@ function matchedYears(text: string): number[] {
 const METRIC_RULES: Array<[string, RegExp]> = [
   [
     "M17",
-    /^(please\s+)?(find|search|look\s+up)\b|\b(find|search|look\s+up)\b.{0,60}\b(papers?|outputs?|works?|titles?|datasets?|research)\b|\b(give|show|list|get|recommend|suggest|fetch)\s+(me\s+)?(some\s+|a\s+|an\s+|the\s+|top\s+\d+\s+)?(recent\s+|latest\s+|new\s+)?(research\s+)?(papers?|articles?|works?|studies?|publications?)\s+(on|about|for|related to|regarding|containing)\b|\b(latest|recent|new)\b.{0,20}\b(papers?|outputs?|works?|articles?)\b.{0,10}\b(on|about|for|related to)\b/i,
+    /^(please\s+)?(find|search|look\s+up)\b|\b(find|search|look\s+up)\b.{0,60}\b(papers?|outputs?|works?|titles?|datasets?|research)\b|\b(give|show|list|get|recommend|suggest|fetch)\s+(me\s+)?(some\s+|a\s+|an\s+|the\s+|top\s+\d+\s+)?(recent\s+|latest\s+|new\s+)?(research\s+)?(papers?|articles?|works?|studies?|publications?|research)\s+(on|about|for|in|related to|regarding|containing)\b|\b(latest|recent|new)\b.{0,20}\b(papers?|outputs?|works?|articles?|research)\b.{0,10}\b(on|about|for|in|related to)\b/i,
   ],
   ["M22", /\b(how fresh|freshness|latest snapshot|last updated|up to date)\b/i],
   [
@@ -160,10 +160,13 @@ function detectMetric(text: string): string | null {
     if (pattern.test(text)) {
       if (metricId === "M15" && /\btrending topics?\b/i.test(text)) return "M01";
       if (metricId === "M03") {
-        const isSearchLike = /\b(research\s+)?(papers?|articles?|works?|studies?|publications?)\s+(on|about|for|related to|regarding|containing)\b/i.test(text);
         const hasCountSignal = /\b(how many|count|number of|volume|how much|total)\b/i.test(text);
         const hasCitationOrTop = /\b(most cited|top cited|highest cited|citations?|cited by)\b/i.test(text);
-        if (isSearchLike && !hasCountSignal && !hasCitationOrTop) return "M17";
+        const isSearchLike = /\b(research\s+)?(papers?|articles?|works?|studies?|publications?)\s+(on|about|for|in|related to|regarding|containing)\b/i.test(text);
+        const hasListingVerb = /\b(give|show|list|get|find|search|recommend|suggest|fetch|bring|pull)\b.{0,60}\b(papers?|articles?|works?|studies?|publications?|research)\b/i.test(text);
+        const isPaperRequest = /\b(papers?|articles?|research|studies?|publications?)\b/i.test(text);
+        const wantsRecentList = /\b(recent|latest|new|any|some)\b.{0,30}\b(papers?|articles?|works?|studies?|publications?|research)\b/i.test(text);
+        if (!hasCountSignal && !hasCitationOrTop && isPaperRequest && (isSearchLike || hasListingVerb || wantsRecentList)) return "M17";
       }
       return metricId;
     }
@@ -192,12 +195,15 @@ function extractSearchTerm(message: string): string | null {
   const quoted = message.match(/"([^"]{2,100})"/);
   if (quoted) return quoted[1];
   let term = message
-    .replace(/^(please\s+)?(can you\s+)?(find|search\s+for|look\s+up|show\s+me|give\s+me|list|get\s+me|recommend|suggest|fetch\s+me)\s+/i, "")
-    .replace(/^(me\s+)?(some\s+|a\s+|an\s+|the\s+)?(recent\s+|latest\s+|new\s+)?(research\s+)?(papers?|articles?|works?|studies?|publications?|outputs?|titles?|datasets?)\s+(on|about|for|related to|regarding|containing)\s+/i, "")
-    .replace(/^(latest|recent|new)\s+(papers?|outputs?|works?|articles?|research)\s+(on|about|for|related to)\s+/i, "")
-    .replace(/^(research\s+)?(papers?|outputs?|works?|titles?|datasets?|articles?|studies?|publications?)\s+(about|on|containing|with|for|related to|regarding)?\s*/i, "")
+    .replace(/^(hi+|hey+|hello+|hiya|yo|greetings|good\s+(morning|afternoon|evening))[\s,!.\-:]+/i, "")
+    .replace(/^(please\s+)?(can you\s+|could you\s+|would you\s+)?(find|search\s+for|look\s+up|show\s+me|give\s+me|list|get\s+me|recommend|suggest|fetch\s+me)\s+/i, "")
+    .replace(/^(me\s+)?(some\s+|a\s+|an\s+|the\s+)?(recent\s+|latest\s+|new\s+)?(research\s+)?(papers?|articles?|works?|studies?|publications?|outputs?|titles?|datasets?)\s+(on|about|for|in|related to|regarding|containing)\s+/i, "")
+    .replace(/^(latest|recent|new)\s+(papers?|outputs?|works?|articles?|research)\s+(on|about|for|in|related to)\s+/i, "")
+    .replace(/^(research\s+)?(papers?|outputs?|works?|titles?|datasets?|articles?|studies?|publications?)\s+(about|on|in|containing|with|for|related to|regarding)?\s*/i, "")
     .replace(/^(title\s+search|search)\s*:?\s*/i, "")
     .replace(/[?.!]+$/g, "")
+    .replace(/^(recent|latest|new)\s+/i, "")
+    .replace(/\s+(papers?|articles?|works?|research|studies?|publications?|outputs?)$/i, "")
     .trim();
   if (term.length < 2) return null;
   if (term.length > 100) term = term.slice(0, 100).trim();
@@ -559,12 +565,14 @@ export function resolveQuestion(message: string, recent: RecentTurn[] = []): Res
     };
   }
 
+  const hasCountSignal = /\b(how many|count|number of|volume|how much|total)\b/i.test(text);
+  const isGenericM03 = metricId === "M03" && !firstCategory && !hasCountSignal;
   return {
     intent: metricId === "M17" ? "search" : "metric",
     metric_ids: [metricId],
     filters,
     interpretation: interpretationFor(metricId, filters, metricId === "M17" ? "search" : "metric"),
-    confidence: firstCategory ? (disclosure ? 0.78 : 0.95) : 0.88,
+    confidence: isGenericM03 ? 0.6 : firstCategory ? (disclosure ? 0.78 : 0.95) : 0.88,
     closest_match_disclosure: disclosures.join(" ") || undefined,
     plan_source: "deterministic",
   };

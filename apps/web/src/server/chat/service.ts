@@ -103,12 +103,27 @@ function mergeYearFilters(base: Filters, side: Filters): Filters {
   return merged;
 }
 
+function looksLikePaperListing(message: string): boolean {
+  const text = message.toLowerCase();
+  const hasPaperNoun = /\b(papers?|articles?|works?|studies?|publications?|research)\b/i.test(text);
+  const hasCountSignal = /\b(how many|count|number of|volume|how much|total)\b/i.test(text);
+  const hasListingSignal = /\b(give|show|list|get|find|search|recommend|suggest|fetch|bring|pull|latest|recent|new|any|some)\b/i.test(text);
+  return hasPaperNoun && !hasCountSignal && hasListingSignal;
+}
+
 async function resolveWithFallback(
   message: string,
   recent: Awaited<ReturnType<typeof getRecentTurns>>,
 ): Promise<{ plan: ResolvedPlan; providerFallbackUsed: boolean; compositionProvider?: "groq" | "gemini" }> {
   const deterministic = resolveQuestion(message, recent);
-  if (deterministic.intent === "refuse" || deterministic.confidence >= 0.82) {
+  const suspiciousM03 =
+    deterministic.intent === "metric" &&
+    deterministic.metric_ids[0] === "M03" &&
+    looksLikePaperListing(message);
+  const shouldTryLlm =
+    deterministic.intent !== "refuse" &&
+    (deterministic.confidence < 0.82 || suspiciousM03);
+  if (!shouldTryLlm) {
     return { plan: deterministic, providerFallbackUsed: false };
   }
   const llm = await planWithLlm(
