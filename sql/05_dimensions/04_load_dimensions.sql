@@ -516,10 +516,10 @@ BEGIN
   SELECT
     :batch_id,
     candidate.AUTHOR_KEY,
-    candidate.AUTHOR_NAME,
+    LEFT(candidate.AUTHOR_NAME, 500),
     candidate.ORCID,
     SHA2(
-      COALESCE(candidate.AUTHOR_NAME, '') || '|' || COALESCE(candidate.ORCID, ''),
+      COALESCE(LEFT(candidate.AUTHOR_NAME, 500), '') || '|' || COALESCE(candidate.ORCID, ''),
       256
     )
   FROM (
