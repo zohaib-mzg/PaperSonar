@@ -108,7 +108,7 @@ function matchedYears(text: string): number[] {
 const METRIC_RULES: Array<[string, RegExp]> = [
   [
     "M17",
-    /^(please\s+)?(find|search|look\s+up)\b|\b(find|search|look\s+up)\b.{0,60}\b(papers?|outputs?|works?|titles?|datasets?|research)\b|\b(latest|recent|new)\b.{0,20}\b(papers?|outputs?|works?|articles?)\b.{0,10}\b(on|about|for|related to)\b/i,
+    /^(please\s+)?(find|search|look\s+up)\b|\b(find|search|look\s+up)\b.{0,60}\b(papers?|outputs?|works?|titles?|datasets?|research)\b|\b(give|show|list|get|recommend|suggest|fetch)\s+(me\s+)?(some\s+|a\s+|an\s+|the\s+|top\s+\d+\s+)?(recent\s+|latest\s+|new\s+)?(research\s+)?(papers?|articles?|works?|studies?|publications?)\s+(on|about|for|related to|regarding|containing)\b|\b(latest|recent|new)\b.{0,20}\b(papers?|outputs?|works?|articles?)\b.{0,10}\b(on|about|for|related to)\b/i,
   ],
   ["M22", /\b(how fresh|freshness|latest snapshot|last updated|up to date)\b/i],
   [
@@ -159,6 +159,12 @@ function detectMetric(text: string): string | null {
   for (const [metricId, pattern] of METRIC_RULES) {
     if (pattern.test(text)) {
       if (metricId === "M15" && /\btrending topics?\b/i.test(text)) return "M01";
+      if (metricId === "M03") {
+        const isSearchLike = /\b(research\s+)?(papers?|articles?|works?|studies?|publications?)\s+(on|about|for|related to|regarding|containing)\b/i.test(text);
+        const hasCountSignal = /\b(how many|count|number of|volume|how much|total)\b/i.test(text);
+        const hasCitationOrTop = /\b(most cited|top cited|highest cited|citations?|cited by)\b/i.test(text);
+        if (isSearchLike && !hasCountSignal && !hasCitationOrTop) return "M17";
+      }
       return metricId;
     }
   }
@@ -186,9 +192,10 @@ function extractSearchTerm(message: string): string | null {
   const quoted = message.match(/"([^"]{2,100})"/);
   if (quoted) return quoted[1];
   let term = message
-    .replace(/^(please\s+)?(find|search\s+for|look\s+up|show\s+me)\s+/i, "")
+    .replace(/^(please\s+)?(can you\s+)?(find|search\s+for|look\s+up|show\s+me|give\s+me|list|get\s+me|recommend|suggest|fetch\s+me)\s+/i, "")
+    .replace(/^(me\s+)?(some\s+|a\s+|an\s+|the\s+)?(recent\s+|latest\s+|new\s+)?(research\s+)?(papers?|articles?|works?|studies?|publications?|outputs?|titles?|datasets?)\s+(on|about|for|related to|regarding|containing)\s+/i, "")
     .replace(/^(latest|recent|new)\s+(papers?|outputs?|works?|articles?|research)\s+(on|about|for|related to)\s+/i, "")
-    .replace(/^(papers?|outputs?|works?|titles?|datasets?|research)\s+(about|on|containing|with)?\s*/i, "")
+    .replace(/^(research\s+)?(papers?|outputs?|works?|titles?|datasets?|articles?|studies?|publications?)\s+(about|on|containing|with|for|related to|regarding)?\s*/i, "")
     .replace(/^(title\s+search|search)\s*:?\s*/i, "")
     .replace(/[?.!]+$/g, "")
     .trim();
