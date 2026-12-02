@@ -1,0 +1,180 @@
+table 'Report Measures'
+	lineageTag: 1aa08535-1f79-4d3b-bb0d-0038cd6a2a00
+
+	measure Outputs = SUM('VW_OUTPUT_COVERAGE'[OUTPUTS])
+		formatString: #,##0
+		lineageTag: 86db471f-7326-42e1-8323-2e65cc4b5a20
+
+	measure 'Categorized Outputs' = SUM('VW_OUTPUT_COVERAGE'[CATEGORIZED_OUTPUTS])
+		formatString: #,##0
+		lineageTag: 6f384940-b00d-4da8-8624-afbfe125bed1
+
+	measure 'Coverage Ratio' = DIVIDE([Categorized Outputs],[Outputs])
+		formatString: 0.0%
+		lineageTag: 4a050c33-5725-418e-ad7d-24f71299ea68
+
+	measure 'Outputs Missing Access' = SUM('VW_OUTPUT_COVERAGE'[OUTPUTS_WITHOUT_ACCESS_STATUS])
+		formatString: #,##0
+		lineageTag: 5801b3fe-e3b2-4b87-bf4a-e9a03db89765
+
+	measure 'Unknown Access Share' = DIVIDE([Outputs Missing Access],[Outputs])
+		formatString: 0.0%
+		lineageTag: 8c603fdc-6389-4ba4-845d-f30fb704a6bf
+
+	measure 'Known Access Ratio' = DIVIDE([Outputs]-[Outputs Missing Access],[Outputs])
+		formatString: 0.0%
+		lineageTag: a29a9e8c-aa49-44f9-81cc-4ff01ee72422
+
+	measure 'Outputs Missing DOI' = SUM('VW_OUTPUT_COVERAGE'[OUTPUTS_WITHOUT_DOI])
+		formatString: #,##0
+		lineageTag: 0d0789cd-46ba-484a-972c-668aa46ed959
+
+	measure 'Outputs Missing Venue' = SUM('VW_OUTPUT_COVERAGE'[OUTPUTS_WITHOUT_VENUE])
+		formatString: #,##0
+		lineageTag: db0a54a4-a0d4-47e5-87cc-c0bd8c33a75d
+
+	measure 'Topic Works' = CALCULATE(SUM('VW_TOPIC_GROWTH'[WORKS]),KEEPFILTERS('VW_TOPIC_GROWTH'[IS_COVERAGE_CATEGORY]=FALSE()))
+		formatString: #,##0
+		lineageTag: be8e9864-56d2-4169-a4c4-847e50de4e4b
+
+	measure 'Corpus Works' = SUMX(VALUES('VW_TOPIC_GROWTH'[PUBLICATION_YEAR]),CALCULATE(MAX('VW_TOPIC_GROWTH'[CORPUS_WORKS])))
+		formatString: #,##0
+		lineageTag: eee7cdf0-91ab-4bef-830e-eb986ab43d3e
+
+	measure 'Classified Works' = SUMX(VALUES('VW_TOPIC_GROWTH'[PUBLICATION_YEAR]),CALCULATE(MAX('VW_TOPIC_GROWTH'[CLASSIFIED_WORKS])))
+		formatString: #,##0
+		lineageTag: 94c7f674-373d-4062-9861-a6ce14997760
+
+	measure 'Topic Share of Corpus' = DIVIDE([Topic Works],[Corpus Works])
+		formatString: 0.0%
+		lineageTag: be266ed4-074f-472f-baad-569e8992f89f
+
+	measure 'Classified Share' = DIVIDE([Topic Works],[Classified Works])
+		formatString: 0.0%
+		lineageTag: beae1133-f0fd-4acc-ad49-a69f066dc839
+
+	measure 'Selected Snapshot' = SELECTEDVALUE('Snapshot Date'[SNAPSHOT_DATE])
+		formatString: yyyy-MM-dd
+		lineageTag: f0b5a0e9-aa17-44af-81b6-42371ca52d70
+
+	measure 'Cohort Size' = IF(HASONEVALUE('Snapshot Date'[SNAPSHOT_DATE]),DISTINCTCOUNT('VW_CITATION_COHORTS'[OUTPUT_SK]))
+		formatString: #,##0
+		lineageTag: 830ddf9b-8e21-49f1-a772-dfcebdda557a
+
+	measure 'Median Cited By' = IF(HASONEVALUE('Snapshot Date'[SNAPSHOT_DATE]),MEDIANX(VALUES('VW_CITATION_COHORTS'[OUTPUT_SK]),CALCULATE(SELECTEDVALUE('VW_CITATION_COHORTS'[CITED_BY_COUNT]))))
+		formatString: #,##0.0
+		lineageTag: 19e5543a-5654-459d-802f-1b6840369f3f
+
+	measure 'Mean Cited By' = IF(HASONEVALUE('Snapshot Date'[SNAPSHOT_DATE]),AVERAGEX(VALUES('VW_CITATION_COHORTS'[OUTPUT_SK]),CALCULATE(SELECTEDVALUE('VW_CITATION_COHORTS'[CITED_BY_COUNT]))))
+		formatString: #,##0.0
+		lineageTag: 4176e6d4-33cd-4934-8bfa-0d078f09adb1
+
+	measure 'Outputs In Scope' = IF(ISINSCOPE('VW_CITATION_COHORTS'[COHORT_LABEL]),CALCULATE(DISTINCTCOUNT('VW_RESEARCH_OUTPUT'[OUTPUT_SK]),TREATAS(VALUES('VW_CITATION_COHORTS'[CATEGORY_KEY]),'VW_RESEARCH_OUTPUT'[CATEGORY_KEY]),TREATAS(VALUES('VW_CITATION_COHORTS'[PUBLICATION_YEAR]),'VW_RESEARCH_OUTPUT'[PUBLICATION_YEAR])),DISTINCTCOUNT('VW_RESEARCH_OUTPUT'[OUTPUT_SK]))
+		formatString: #,##0
+		lineageTag: 390287be-412d-49a7-a538-d2f2e8d4d5b5
+
+	measure 'Outputs With Snapshot' = [Cohort Size]
+		formatString: #,##0
+		lineageTag: bdc1f2be-b6d2-4a26-8c53-a3393880119c
+
+	measure 'Missing Snapshot Outputs' = IF(HASONEVALUE('Snapshot Date'[SNAPSHOT_DATE]),[Outputs In Scope]-COALESCE([Outputs With Snapshot],0))
+		formatString: #,##0
+		lineageTag: 2c40dab7-5540-4e0c-b48f-cd86f2f26637
+
+	measure 'Missing Snapshot Share' = DIVIDE([Missing Snapshot Outputs],[Outputs In Scope])
+		formatString: 0.0%
+		lineageTag: c4a6d5e8-013f-49c1-a7ee-14e81444dd7a
+
+	measure 'Joint Works' = CALCULATE(SUM('VW_TOPIC_INTERSECTIONS'[JOINT_WORKS]),'VW_TOPIC_INTERSECTIONS'[IS_REPORTABLE]=TRUE())
+		formatString: #,##0
+		lineageTag: 182b4bb9-72c7-4131-b098-6341e2af16ce
+
+	measure 'Reportable Pairs' = CALCULATE(COUNTROWS('VW_TOPIC_INTERSECTIONS'),'VW_TOPIC_INTERSECTIONS'[IS_REPORTABLE]=TRUE())
+		formatString: #,##0
+		lineageTag: 21db0b44-1d62-450a-9886-5796d5d008dd
+
+	measure 'Joint To Smaller Parent' = IF(HASONEVALUE('VW_TOPIC_INTERSECTIONS'[CATEGORY_KEY_A]) && HASONEVALUE('VW_TOPIC_INTERSECTIONS'[CATEGORY_KEY_B]),CALCULATE(MAX('VW_TOPIC_INTERSECTIONS'[JOINT_TO_SMALLER_PARENT_RATIO]),'VW_TOPIC_INTERSECTIONS'[IS_REPORTABLE]=TRUE()))
+		formatString: 0.00%
+		lineageTag: 85b617e6-c1d5-4b46-b559-f6ec2b07df88
+
+	measure 'Parent A Works' = MAX('VW_TOPIC_INTERSECTIONS'[PARENT_WORKS_A])
+		formatString: #,##0
+		lineageTag: 97543907-56c7-41c5-b01e-4d6092f6b830
+
+	measure 'Parent B Works' = MAX('VW_TOPIC_INTERSECTIONS'[PARENT_WORKS_B])
+		formatString: #,##0
+		lineageTag: 0c1fd285-9834-4324-8bc2-8d1e7a28dfa5
+
+	measure 'Minimum Parent Works' = MAX('VW_TOPIC_INTERSECTIONS'[MIN_PARENT_WORKS])
+		formatString: #,##0
+		lineageTag: 5b4b7382-85c4-4edd-9991-46fbf2704250
+
+	measure 'Minimum Joint Works' = MAX('VW_TOPIC_INTERSECTIONS'[MIN_JOINT_WORKS])
+		formatString: #,##0
+		lineageTag: b215b33c-df11-40f7-8855-e91590ab7d58
+
+	measure Works = SUM('VW_RESEARCH_COMMUNITY'[WORKS])
+		formatString: #,##0
+		lineageTag: ef13e58a-ee45-44fe-a8b7-4eddd40cc4af
+
+	measure 'Fractional Credit' = SUM('VW_RESEARCH_COMMUNITY'[FRACTIONAL_CREDIT])
+		formatString: #,##0.0
+		lineageTag: 913370d3-af70-4a01-a4fc-207121257315
+
+	measure 'Known Credit' = CALCULATE([Fractional Credit],'VW_RESEARCH_COMMUNITY'[IS_UNKNOWN_INSTITUTION]=FALSE())
+		formatString: #,##0.0
+		lineageTag: dca5041f-c40c-49a7-a3b8-005d86703518
+
+	measure 'Unknown Institution Share' = IF(CALCULATE(COUNTROWS('VW_RESEARCH_COMMUNITY'),'VW_RESEARCH_COMMUNITY'[IS_UNKNOWN_INSTITUTION]=TRUE())>0,DIVIDE(CALCULATE([Fractional Credit],'VW_RESEARCH_COMMUNITY'[IS_UNKNOWN_INSTITUTION]=TRUE()),[Fractional Credit]))
+		formatString: 0.0%
+		lineageTag: 104bd940-c1d1-473c-a57c-4e4e400f9a9e
+
+	measure 'Unknown Institution Display' = IF(ISBLANK([Unknown Institution Share]),"Unavailable in export",FORMAT([Unknown Institution Share],"0.0%"))
+		lineageTag: 3794e782-c7c6-4794-a504-c0ce51cf2c88
+
+	measure 'Credit Per Work' = DIVIDE([Fractional Credit],[Works])
+		formatString: 0.000
+		lineageTag: ab7055ba-bc4b-44bb-9386-5afc68b47a09
+
+	measure 'Institution Rank' = RANKX(ALLSELECTED('VW_RESEARCH_COMMUNITY'[INSTITUTION_KEY], 'VW_RESEARCH_COMMUNITY'[INSTITUTION_NAME]), [Known Credit],,DESC,DENSE)
+		formatString: #,##0
+		lineageTag: 2694dd1b-fac4-44f7-a998-b419945f1997
+
+	measure 'Top 20 Credit' = IF([Institution Rank]<=20,[Known Credit])
+		formatString: #,##0.0
+		lineageTag: 2f48a383-bd3d-4899-aa29-3a2a121f8d2d
+
+	measure 'Top Institution Share' = DIVIDE(MAXX(VALUES('VW_RESEARCH_COMMUNITY'[INSTITUTION_KEY]),[Known Credit]),[Known Credit])
+		formatString: 0.0%
+		lineageTag: 009a38c0-a460-426d-bb43-8041cd17344b
+
+	measure 'Normalized Unknown Outputs' = COUNTROWS(FILTER('VW_RESEARCH_OUTPUT',ISBLANK('VW_RESEARCH_OUTPUT'[ACCESS_STATUS_NAME]) || LOWER(TRIM('VW_RESEARCH_OUTPUT'[ACCESS_STATUS_NAME])) IN {"unknown","unclassified","-1"}))
+		formatString: #,##0
+		lineageTag: fca3870a-5ebb-44ab-a5a9-350b71f70ce3
+
+	measure 'Normalized Unknown Share' = DIVIDE([Normalized Unknown Outputs],[Outputs In Scope])
+		formatString: 0.0%
+		lineageTag: 7dd3b8b7-97db-4d89-8e83-8baedf650583
+
+	measure 'Coverage Detail' = FORMAT([Categorized Outputs],"#,##0") & " / " & FORMAT([Outputs],"#,##0")
+		lineageTag: e77dceda-c680-4dd7-b140-21aaaa7f1144
+
+	measure 'Unknown Access Detail' = FORMAT([Outputs Missing Access],"#,##0") & " / " & FORMAT([Outputs],"#,##0")
+		lineageTag: d57023bb-35c0-4378-acd2-fe9cbec3f54c
+
+	measure 'Credit Detail' = FORMAT([Fractional Credit],"#,##0.0") & " / " & FORMAT([Works],"#,##0")
+		lineageTag: 0f7b050e-e571-49f5-ad73-855c70de7a2a
+
+	measure 'Conflicting Citation Outputs' = IF(HASONEVALUE('Snapshot Date'[SNAPSHOT_DATE]),SUMX(VALUES('VW_CITATION_COHORTS'[OUTPUT_SK]),IF(CALCULATE(DISTINCTCOUNT('VW_CITATION_COHORTS'[CITED_BY_COUNT]))>1,1,0)))
+		formatString: #,##0
+		lineageTag: d536df5c-6bdf-4746-a23b-fd056610601f
+
+	column _
+		dataType: string
+		isHidden
+		lineageTag: cc728115-e129-4818-98b5-fbc404783468
+		sourceColumn: _
+
+	partition 'Report Measures' = m
+		mode: import
+		source = let Source = #table(type table [_ = text], {{"Measures"}}) in Source

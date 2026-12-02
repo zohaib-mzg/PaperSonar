@@ -1,0 +1,69 @@
+CATEGORY_KEY,CATEGORY_LABEL
+-1,Unknown
+human-computer-interaction,Human-Computer Interaction
+llm,Large Language Models
+software-engineering,Software Engineering
+mlops,MLOps
+empirical-software-engineering,Empirical Software Engineering
+requirements-engineering,Requirements Engineering
+distributed-systems,Distributed Systems
+data-engineering,Data Engineering
+program-repair,Program Repair
+code-generation,Code Generation
+security-privacy,Security and Privacy
+software-testing,Software Testing
+databases,Databases
+program-analysis,Program Analysis
+rag,Retrieval-Augmented Generation
+developer-tools,Developer Tools
+software-architecture,Software Architecture
+ai-ml,Artificial Intelligence and Machine Learning
+software-maintenance,Software Maintenance
+unclassified,Unclassified
+ai-agents,AI Agents
+astronomy,Astronomy and Astrophysics
+natural-sciences,Natural Sciences
+genetics,Genetics and Genomics
+materials-science,Materials Science
+earth-and-environment,Earth and Environmental Sciences
+biomedical-engineering,Biomedical Engineering
+physics,Physics
+entomology,Entomology
+research-methods,Research Methods and Reproducibility
+life-sciences,Life Sciences
+social-sciences,Social Sciences
+microbiology,Microbiology
+economics,Economics and Finance
+sociology,Sociology
+civil-engineering,Civil and Mechanical Engineering
+chemistry,Chemistry
+botany,Botany and Plant Science
+public-health,Public Health
+literature,Literature
+law,Law
+psychology,Psychology
+computer-science,Computer Science
+neuroscience,Neuroscience
+philosophy,Philosophy
+arts-and-culture,Arts and Culture
+mathematics,Mathematics
+ecology,Ecology
+linguistics,Linguistics
+formal-methods,Formal Methods and Verification
+engineering-and-technology,Engineering and Technology
+clinical-medicine,Clinical Medicine
+health-sciences,Health Sciences
+geosciences,Geosciences
+climate-science,Climate Science
+chemical-engineering,Chemical Engineering
+political-science,Political Science
+epidemiology,Epidemiology
+statistics,Statistics and Probability
+oceanography,Oceanography
+history,History
+management,Management and Business
+mental-health,Mental Health
+education,Education
+energy-engineering,Energy Engineering
+humanities,Humanities
+environmental-science,Environmental Science

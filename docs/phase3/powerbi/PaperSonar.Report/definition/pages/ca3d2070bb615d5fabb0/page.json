@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ca3d2070bb615d5fabb0",
+  "displayName": "02 Citation impact and topic overlap",
+  "displayOption": "FitToWidth",
+  "height": 1584,
+  "width": 1600
+}

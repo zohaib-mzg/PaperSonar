@@ -1,0 +1,90 @@
+{
+  "name": "PaperSonar Research Intelligence",
+  "dataColors": [
+    "#087E83",
+    "#6556A4",
+    "#1D779F",
+    "#9DBCC5",
+    "#566A8B",
+    "#D5A85A",
+    "#8AB8B1",
+    "#73859B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#183247",
+  "tableAccent": "#087E83",
+  "good": "#087E83",
+  "neutral": "#D5A85A",
+  "bad": "#AA5D54",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#183247"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#405569"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#183247"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE6EC"
+              }
+            },
+            "radius": 5
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#183247"
+              }
+            },
+            "fontSize": 12,
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EDF2F5"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

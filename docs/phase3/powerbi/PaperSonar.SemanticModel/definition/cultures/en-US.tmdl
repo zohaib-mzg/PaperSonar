@@ -1,0 +1,964 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "report_measures.normalized_unknown_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Normalized Unknown Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Normalized Unknown Share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.coverage_detail": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Coverage Detail"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Coverage Detail": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.unknown_access_detail": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Unknown Access Detail"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Unknown Access Detail": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.categorized_outputs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Categorized Outputs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Categorized Outputs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.coverage_ratio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Coverage Ratio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Coverage Ratio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.outputs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Outputs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outputs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.topic_works": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Topic Works"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Topic Works": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.corpus_works": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Corpus Works"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Corpus Works": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.classified_works": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Classified Works"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Classified Works": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.classified_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Classified Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Classified Share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.joint_works": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Joint Works"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Joint outputs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.parent_a_works": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Parent A Works"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Parent A Works": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.parent_b_works": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Parent B Works"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Parent B Works": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.joint_to_smaller_parent": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Joint To Smaller Parent"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Joint To Smaller Parent": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Overlap %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.minimum_parent_works": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Minimum Parent Works"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Minimum Parent Works": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Parent minimum": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.minimum_joint_works": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Minimum Joint Works"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Minimum Joint Works": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Joint minimum": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.missing_snapshot_outputs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Missing Snapshot Outputs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Missing snapshot": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.missing_snapshot_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Missing Snapshot Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Missing Snapshot Share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.cohort_size": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Cohort Size"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outputs observed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.median_cited_by": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Median Cited By"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median citations": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.conflicting_citation_outputs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Conflicting Citation Outputs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Conflicting Citation Outputs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.outputs_in_scope": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Outputs In Scope"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outputs In Scope": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.reportable_pairs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Reportable Pairs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reportable Pairs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.outputs_with_snapshot": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Outputs With Snapshot"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outputs With Snapshot": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.mean_cited_by": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Mean Cited By"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mean Cited By": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.works": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Works"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Attributed works": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.credit_detail": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Credit Detail"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Credit Detail": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.fractional_credit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Fractional Credit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fractional credit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.known_credit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Known Credit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Known Credit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.credit_per_work": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Credit Per Work"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Credit Per Work": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.unknown_institution_display": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Unknown Institution Display"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Unknown Institution Display": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "report_measures.top_20_credit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Report Measures",
+			          "ConceptualProperty": "Top 20 Credit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Top 20 Credit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "source.primary_source_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Source",
+			          "ConceptualProperty": "PRIMARY_SOURCE_NAME"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Source": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "publication_year.publication_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Publication Year",
+			          "ConceptualProperty": "PUBLICATION_YEAR"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "output_type.output_type_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Output Type",
+			          "ConceptualProperty": "OUTPUT_TYPE_NAME"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Output type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_category_label.category_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VW_CATEGORY_LABEL",
+			          "ConceptualProperty": "CATEGORY_LABEL"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Topic": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_topic_intersections.category_a_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VW_TOPIC_INTERSECTIONS",
+			          "ConceptualProperty": "CATEGORY_A_LABEL"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Topic A": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_topic_intersections.category_b_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VW_TOPIC_INTERSECTIONS",
+			          "ConceptualProperty": "CATEGORY_B_LABEL"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Topic B": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "snapshot_date.snapshot_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Snapshot Date",
+			          "ConceptualProperty": "SNAPSHOT_DATE"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Snapshot date": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_citation_cohorts.cohort_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VW_CITATION_COHORTS",
+			          "ConceptualProperty": "COHORT_LABEL"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "COHORT_LABEL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_research_community.country_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VW_RESEARCH_COMMUNITY",
+			          "ConceptualProperty": "COUNTRY_CODE"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Country": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_research_community.institution_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VW_RESEARCH_COMMUNITY",
+			          "ConceptualProperty": "INSTITUTION_NAME"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Institution": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_research_community.institution_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VW_RESEARCH_COMMUNITY",
+			          "ConceptualProperty": "INSTITUTION_KEY"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Institution ID": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_research_community.category_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "VW_RESEARCH_COMMUNITY",
+			          "ConceptualProperty": "CATEGORY_LABEL"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Topic": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json

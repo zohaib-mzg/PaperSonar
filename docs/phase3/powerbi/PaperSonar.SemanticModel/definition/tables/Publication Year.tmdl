@@ -1,0 +1,20 @@
+table 'Publication Year'
+	lineageTag: 08f309ba-4385-4aa3-9183-a2fc913e515e
+
+	column PUBLICATION_YEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: c3926dd7-734f-4783-b9b8-f6ecb6460bb1
+		summarizeBy: none
+		sourceColumn: PUBLICATION_YEAR
+
+	partition 'Publication Year' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/Publication_Year.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(EmptyToNull, {{"PUBLICATION_YEAR", Int64.Type}}, "en-US")
+				in
+				    Types

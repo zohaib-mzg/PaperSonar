@@ -1,0 +1,299 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8a779dd9a5154a1089fb",
+  "position": {
+    "x": 816,
+    "y": 976,
+    "z": 10,
+    "height": 440,
+    "width": 752,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Parent A Works"
+                }
+              },
+              "queryRef": "Report Measures.Parent A Works",
+              "nativeQueryRef": "Parent A Works",
+              "displayName": "Parent A Works"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Parent B Works"
+                }
+              },
+              "queryRef": "Report Measures.Parent B Works",
+              "nativeQueryRef": "Parent B Works",
+              "displayName": "Parent B Works"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Minimum Parent Works"
+                }
+              },
+              "queryRef": "Report Measures.Minimum Parent Works",
+              "nativeQueryRef": "Minimum Parent Works",
+              "displayName": "Minimum Parent Works"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Minimum Joint Works"
+                }
+              },
+              "queryRef": "Report Measures.Minimum Joint Works",
+              "nativeQueryRef": "Minimum Joint Works",
+              "displayName": "Minimum Joint Works"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VW_TOPIC_INTERSECTIONS"
+                    }
+                  },
+                  "Property": "CATEGORY_A_LABEL"
+                }
+              },
+              "queryRef": "VW_TOPIC_INTERSECTIONS.CATEGORY_A_LABEL",
+              "nativeQueryRef": "CATEGORY_A_LABEL",
+              "displayName": "Topic A"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VW_TOPIC_INTERSECTIONS"
+                    }
+                  },
+                  "Property": "CATEGORY_B_LABEL"
+                }
+              },
+              "queryRef": "VW_TOPIC_INTERSECTIONS.CATEGORY_B_LABEL",
+              "nativeQueryRef": "CATEGORY_B_LABEL",
+              "displayName": "Topic B"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Joint Works"
+                }
+              },
+              "queryRef": "Report Measures.Joint Works",
+              "nativeQueryRef": "Joint Works",
+              "displayName": "Joint outputs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Report Measures"
+                    }
+                  },
+                  "Property": "Joint To Smaller Parent"
+                }
+              },
+              "queryRef": "Report Measures.Joint To Smaller Parent",
+              "nativeQueryRef": "Joint To Smaller Parent",
+              "displayName": "Overlap %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pair numerator / denominator / thresholds'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#183247'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE6EC'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

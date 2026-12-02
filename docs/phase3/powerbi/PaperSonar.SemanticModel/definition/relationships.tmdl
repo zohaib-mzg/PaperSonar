@@ -1,0 +1,121 @@
+relationship 445d0f94-b42f-5455-a00f-83d83693c516
+	fromColumn: VW_TOPIC_GROWTH.CATEGORY_KEY
+	toColumn: VW_CATEGORY_LABEL.CATEGORY_KEY
+
+relationship 8ea1c52b-9dc1-5b46-82d9-896697f6682f
+	fromColumn: VW_CITATION_COHORTS.CATEGORY_KEY
+	toColumn: VW_CATEGORY_LABEL.CATEGORY_KEY
+
+relationship 517c95ea-1ac0-50b1-80f9-b65e228d86de
+	fromColumn: VW_RESEARCH_COMMUNITY.CATEGORY_KEY
+	toColumn: VW_CATEGORY_LABEL.CATEGORY_KEY
+
+relationship 945cab37-92bb-51e4-b869-a8f75b4eeb8f
+	fromColumn: VW_RESEARCH_OUTPUT.CATEGORY_KEY
+	toColumn: VW_CATEGORY_LABEL.CATEGORY_KEY
+
+relationship 22181e53-d5b7-5421-9327-4d1ae3172351
+	fromColumn: VW_TOPIC_GROWTH.PUBLICATION_YEAR
+	toColumn: 'Publication Year'.PUBLICATION_YEAR
+
+relationship a3da5073-2cf5-51f2-815d-7d164260a46b
+	fromColumn: VW_OUTPUT_COVERAGE.PUBLICATION_YEAR
+	toColumn: 'Publication Year'.PUBLICATION_YEAR
+
+relationship e41e3f3f-9b1f-5c6b-9853-da8191d85aa5
+	fromColumn: VW_CITATION_COHORTS.PUBLICATION_YEAR
+	toColumn: 'Publication Year'.PUBLICATION_YEAR
+
+relationship 726ce49b-8386-5264-8347-f4667b942d24
+	fromColumn: VW_RESEARCH_COMMUNITY.PUBLICATION_YEAR
+	toColumn: 'Publication Year'.PUBLICATION_YEAR
+
+relationship aad7720e-a985-58a8-95ee-1a06920d7ddc
+	fromColumn: VW_RESEARCH_OUTPUT.PUBLICATION_YEAR
+	toColumn: 'Publication Year'.PUBLICATION_YEAR
+
+relationship c9ef548e-b6cc-572f-b97a-92b0ee9850f8
+	fromColumn: VW_OUTPUT_COVERAGE.PRIMARY_SOURCE_NAME
+	toColumn: Source.PRIMARY_SOURCE_NAME
+
+relationship 4d075b4e-57a5-54e3-9ee7-63794e6ace15
+	fromColumn: VW_OUTPUT_COVERAGE.OUTPUT_TYPE_NAME
+	toColumn: 'Output Type'.OUTPUT_TYPE_NAME
+
+relationship 7e5071b6-e360-5015-8dcf-61205636676f
+	fromColumn: VW_CITATION_COHORTS.PRIMARY_SOURCE_NAME
+	toColumn: Source.PRIMARY_SOURCE_NAME
+
+relationship 9abe5a4d-1b1e-5e82-964c-bb4d8b4c5917
+	fromColumn: VW_CITATION_COHORTS.OUTPUT_TYPE_NAME
+	toColumn: 'Output Type'.OUTPUT_TYPE_NAME
+
+relationship 5fbb852e-0a46-5a8a-b6b1-3cafe9864052
+	fromColumn: VW_RESEARCH_OUTPUT.PRIMARY_SOURCE_NAME
+	toColumn: Source.PRIMARY_SOURCE_NAME
+
+relationship 916850b9-43ee-5ba6-9033-f12e646100ea
+	fromColumn: VW_RESEARCH_OUTPUT.OUTPUT_TYPE_NAME
+	toColumn: 'Output Type'.OUTPUT_TYPE_NAME
+
+relationship 9c5e43f7-65ec-5697-849b-c5ed04c90690
+	fromColumn: VW_CITATION_COHORTS.SNAPSHOT_DATE
+	toColumn: 'Snapshot Date'.SNAPSHOT_DATE
+
+relationship 9bd0377d-ad7f-5c5e-8586-8d601efb1305
+	fromColumn: VW_TOPIC_INTERSECTIONS.CATEGORY_KEY_A
+	toColumn: 'Categories A'.CATEGORY_KEY
+
+relationship 7ff667fd-b5a7-53a2-843d-514b0345f395
+	fromColumn: VW_TOPIC_INTERSECTIONS.CATEGORY_KEY_B
+	toColumn: 'Categories B'.CATEGORY_KEY
+
+relationship 02e23277-1345-48ac-8925-bc1269ed430f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VW_TOPIC_GROWTH.RETRIEVED_ON
+	toColumn: LocalDateTable_2293a1ed-fc9f-48b4-b8ed-e3f4dc784e3b.Date
+
+relationship 638a19f2-c624-4074-b624-cb0dfbfcdcb1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VW_OUTPUT_COVERAGE.RETRIEVED_ON
+	toColumn: LocalDateTable_c7b65bca-7219-4e96-961c-d4285585cdb4.Date
+
+relationship 68a4ea07-2856-4885-8c69-9c6eac6641f6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VW_CITATION_COHORTS.RETRIEVED_ON
+	toColumn: LocalDateTable_b358a806-cc47-4111-a529-8b778943dafb.Date
+
+relationship 098ec404-3773-4216-8983-c282b1b04b15
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VW_TOPIC_INTERSECTIONS.RETRIEVED_ON
+	toColumn: LocalDateTable_a1236e2f-75fd-4277-b0b9-8c35d7b8b4fb.Date
+
+relationship 5fa2aeb0-38ee-43a9-aaf9-ae46ce577295
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VW_RESEARCH_COMMUNITY.RETRIEVED_ON
+	toColumn: LocalDateTable_1bc6f2b7-851c-4538-b159-cdafc5f1e142.Date
+
+relationship 6cdf38c1-ec05-4ac9-8bf0-7c4d894cb8a3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VW_CATEGORY_LABEL.RETRIEVED_ON
+	toColumn: LocalDateTable_a3cfb4e7-1fad-41ac-b099-50e77c7fd230.Date
+
+relationship cc271e00-bcce-4297-8f25-51261b243733
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VW_RESEARCH_OUTPUT.PUBLICATION_DATE
+	toColumn: LocalDateTable_0e41284b-d334-4e9c-88ac-369f99f9cab6.Date
+
+relationship d82d6e13-0f63-454e-a392-acdf97cabc55
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VW_RESEARCH_OUTPUT.FIRST_SEEN_AT
+	toColumn: LocalDateTable_cb618432-4817-4ff9-b08b-db4bf3e4e60a.Date
+
+relationship 4d056f78-826c-4e42-af26-ed13d23d11b9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VW_RESEARCH_OUTPUT.LAST_SEEN_AT
+	toColumn: LocalDateTable_c62fbac2-3ab5-48fd-9815-f09cfbba5e0e.Date
+
+relationship 96234413-d9eb-47eb-962a-1fa817d6e897
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Snapshot Date'.SNAPSHOT_DATE
+	toColumn: LocalDateTable_58322711-746b-4a89-bcca-68e6771a869e.Date

@@ -1,0 +1,68 @@
+table VW_CATEGORY_LABEL
+	lineageTag: 1f9ba203-dffb-4ec6-aa79-a03dfc5756b7
+
+	column CATEGORY_SK
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b02adfd5-fbd8-4f2b-a7c8-f8f21d7d645e
+		summarizeBy: sum
+		sourceColumn: CATEGORY_SK
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORY_KEY
+		dataType: string
+		lineageTag: 27c7477a-68ee-416d-9a52-3567e1d259cf
+		summarizeBy: none
+		sourceColumn: CATEGORY_KEY
+
+	column CATEGORY_LABEL
+		dataType: string
+		lineageTag: 92279e0e-3d21-4034-b42a-98057bf38448
+		summarizeBy: none
+		sourceColumn: CATEGORY_LABEL
+
+	column PARENT_KEY
+		dataType: string
+		lineageTag: 4d41d4e6-1185-480d-bb24-738a7b56ebdf
+		summarizeBy: none
+		sourceColumn: PARENT_KEY
+
+	column TAXONOMY_VERSION
+		dataType: string
+		lineageTag: 1b8bfc2a-0012-411b-a922-eba7a624b690
+		summarizeBy: none
+		sourceColumn: TAXONOMY_VERSION
+
+	column IS_UNKNOWN
+		dataType: boolean
+		lineageTag: 20ea83ac-6a12-4fa3-a797-96cf4e57c37a
+		summarizeBy: none
+		sourceColumn: IS_UNKNOWN
+
+	column RETRIEVED_ON
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 898d4aed-7d48-4758-98b6-4375ad7e1125
+		summarizeBy: none
+		sourceColumn: RETRIEVED_ON
+
+		variation Variation
+			isDefault
+			relationship: 6cdf38c1-ec05-4ac9-8bf0-7c4d894cb8a3
+			defaultHierarchy: LocalDateTable_a3cfb4e7-1fad-41ac-b099-50e77c7fd230.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition VW_CATEGORY_LABEL = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/VW_CATEGORY_LABEL.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(EmptyToNull, {{"CATEGORY_SK", Int64.Type}, {"CATEGORY_KEY", type text}, {"CATEGORY_LABEL", type text}, {"PARENT_KEY", type text}, {"TAXONOMY_VERSION", type text}, {"IS_UNKNOWN", type logical}, {"RETRIEVED_ON", type date}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

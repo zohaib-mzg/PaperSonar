@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2381.6880312269991,
+            "y": 449.62573181806306
+          },
+          "nodeIndex": "Report Measures",
+          "nodeLineageTag": "1aa08535-1f79-4d3b-bb0d-0038cd6a2a00",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2147.6880312269991,
+            "y": 452.78103385821782
+          },
+          "nodeIndex": "Categories A",
+          "nodeLineageTag": "3ed6e34c-d385-4e6f-b0e7-45d0569de770",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1579.3049812123054,
+            "y": 482.76614463781607
+          },
+          "nodeIndex": "Categories B",
+          "nodeLineageTag": "b857b78d-d76b-4483-9e0e-cdd294e12d13",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500.31391178137852,
+            "y": 452.30183931216527
+          },
+          "nodeIndex": "Output Type",
+          "nodeLineageTag": "5bb063c9-aba8-4fea-84d4-f2cde6c8b785",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1035.2463245160623,
+            "y": 301.51952301303936
+          },
+          "nodeIndex": "Publication Year",
+          "nodeLineageTag": "08f309ba-4385-4aa3-9183-a2fc913e515e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 1045.2514636361261
+          },
+          "nodeIndex": "Snapshot Date",
+          "nodeLineageTag": "d33f2e31-1222-44e6-8b5b-046b9932c478",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 795.27213056512915,
+            "y": 128.78854521156609
+          },
+          "nodeIndex": "Source",
+          "nodeLineageTag": "db90dfaa-c0a7-49e8-a162-8d365d74a571",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 622.30705443208262,
+            "y": 636.04521775659623
+          },
+          "nodeIndex": "VW_CATEGORY_LABEL",
+          "nodeLineageTag": "1f9ba203-dffb-4ec6-aa79-a03dfc5756b7",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.09959039745934,
+            "y": 833.66464210053243
+          },
+          "nodeIndex": "VW_CITATION_COHORTS",
+          "nodeLineageTag": "2f31c031-87f8-4bbb-ba1c-94abb6087272",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1112.9496617319787,
+            "y": -50
+          },
+          "nodeIndex": "VW_OUTPUT_COVERAGE",
+          "nodeLineageTag": "11525c5b-a681-424c-b759-31bd28d81d38",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1295.3049812123054,
+            "y": 457.69503800068162
+          },
+          "nodeIndex": "VW_RESEARCH_COMMUNITY",
+          "nodeLineageTag": "af5d5ba9-17bb-4396-8b1f-64368a264291",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 907.94092774573926,
+            "y": 457.50170205178847
+          },
+          "nodeIndex": "VW_RESEARCH_OUTPUT",
+          "nodeLineageTag": "0894d26c-a322-41d4-bf82-864f0c911ecd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1029.8888346670774,
+            "y": 811.338907208519
+          },
+          "nodeIndex": "VW_TOPIC_GROWTH",
+          "nodeLineageTag": "bedef05b-57ce-4175-80c5-ed9309f04d11",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1863.5065424054906,
+            "y": 399.62573181806306
+          },
+          "nodeIndex": "VW_TOPIC_INTERSECTIONS",
+          "nodeLineageTag": "8f4de020-6727-4690-80d0-d80224fecc2f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

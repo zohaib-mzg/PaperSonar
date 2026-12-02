@@ -1,0 +1,97 @@
+table VW_TOPIC_GROWTH
+	lineageTag: bedef05b-57ce-4175-80c5-ed9309f04d11
+
+	column CATEGORY_KEY
+		dataType: string
+		lineageTag: 984d483d-2fbc-44f4-b41d-22b377f10b76
+		summarizeBy: none
+		sourceColumn: CATEGORY_KEY
+
+	column CATEGORY_LABEL
+		dataType: string
+		lineageTag: dba2ade7-c1ba-4ee1-ac0c-38ae7ca742d9
+		summarizeBy: none
+		sourceColumn: CATEGORY_LABEL
+
+	column PUBLICATION_YEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: 372f7773-b8a9-48e9-9400-9865671d42f7
+		summarizeBy: none
+		sourceColumn: PUBLICATION_YEAR
+
+	column WORKS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8ac31ae0-2bd5-4ebf-9d60-5527667638c2
+		summarizeBy: sum
+		sourceColumn: WORKS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CORPUS_WORKS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 50b7d4ea-592a-40d2-80f7-ba5ccfa2ae2b
+		summarizeBy: sum
+		sourceColumn: CORPUS_WORKS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASSIFIED_WORKS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 079cb54e-f12e-4f38-b3c2-0da3be59e90a
+		summarizeBy: sum
+		sourceColumn: CLASSIFIED_WORKS
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHARE_OF_CORPUS
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 90770970-1abc-4bc7-af6a-1c06e6502f2f
+		summarizeBy: sum
+		sourceColumn: SHARE_OF_CORPUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHARE_OF_CLASSIFIED_CORPUS
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e625e0bf-8139-4b08-b18e-e793c06e5b48
+		summarizeBy: sum
+		sourceColumn: SHARE_OF_CLASSIFIED_CORPUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_COVERAGE_CATEGORY
+		dataType: boolean
+		lineageTag: 2aba06c4-88ea-4490-a116-deeef07f7eb9
+		summarizeBy: none
+		sourceColumn: IS_COVERAGE_CATEGORY
+
+	column RETRIEVED_ON
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: cbe8927b-2557-4f48-b4ec-ec9e8f1b833e
+		summarizeBy: none
+		sourceColumn: RETRIEVED_ON
+
+		variation Variation
+			isDefault
+			relationship: 02e23277-1345-48ac-8925-bc1269ed430f
+			defaultHierarchy: LocalDateTable_2293a1ed-fc9f-48b4-b8ed-e3f4dc784e3b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition VW_TOPIC_GROWTH = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/VW_TOPIC_GROWTH.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(EmptyToNull, {{"CATEGORY_KEY", type text}, {"CATEGORY_LABEL", type text}, {"PUBLICATION_YEAR", Int64.Type}, {"WORKS", Int64.Type}, {"CORPUS_WORKS", Int64.Type}, {"CLASSIFIED_WORKS", Int64.Type}, {"SHARE_OF_CORPUS", type number}, {"SHARE_OF_CLASSIFIED_CORPUS", type number}, {"IS_COVERAGE_CATEGORY", type logical}, {"RETRIEVED_ON", type date}}, "en-US")
+				in
+				    Types
