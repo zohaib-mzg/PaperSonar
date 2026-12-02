@@ -1,0 +1,97 @@
+table VW_RESEARCH_COMMUNITY
+	lineageTag: af5d5ba9-17bb-4396-8b1f-64368a264291
+
+	column INSTITUTION_SK
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 15c9847e-71bc-4c99-8b0b-b5b303253cbf
+		summarizeBy: sum
+		sourceColumn: INSTITUTION_SK
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSTITUTION_KEY
+		dataType: string
+		lineageTag: 9a1eb2bf-d375-4ee5-8f19-47434a11038c
+		summarizeBy: none
+		sourceColumn: INSTITUTION_KEY
+
+	column INSTITUTION_NAME
+		dataType: string
+		lineageTag: c63b4325-dd34-4551-a84e-825510384868
+		summarizeBy: none
+		sourceColumn: INSTITUTION_NAME
+
+	column COUNTRY_CODE
+		dataType: string
+		lineageTag: bae5ff24-e722-4f1d-b1e0-c01e8b2fb823
+		summarizeBy: none
+		sourceColumn: COUNTRY_CODE
+
+	column CATEGORY_KEY
+		dataType: string
+		lineageTag: c3a25af9-8a3d-43d5-baaf-eb5ab20c2350
+		summarizeBy: none
+		sourceColumn: CATEGORY_KEY
+
+	column CATEGORY_LABEL
+		dataType: string
+		lineageTag: b250b746-339c-4afd-9ab1-9b093ddfba0c
+		summarizeBy: none
+		sourceColumn: CATEGORY_LABEL
+
+	column PUBLICATION_YEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: 2367786a-2057-43ae-9e7d-beec152994c0
+		summarizeBy: none
+		sourceColumn: PUBLICATION_YEAR
+
+	column WORKS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e46cdf4f-09f0-4ba2-9502-1a6df1d579a5
+		summarizeBy: sum
+		sourceColumn: WORKS
+
+		annotation SummarizationSetBy = Automatic
+
+	column FRACTIONAL_CREDIT
+		dataType: double
+		formatString: #,##0.0000
+		lineageTag: 59eaa470-8cfd-4f37-8453-054070ed22ab
+		summarizeBy: sum
+		sourceColumn: FRACTIONAL_CREDIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_UNKNOWN_INSTITUTION
+		dataType: boolean
+		lineageTag: bd1c1a33-560f-4195-8066-8c387758c561
+		summarizeBy: none
+		sourceColumn: IS_UNKNOWN_INSTITUTION
+
+	column RETRIEVED_ON
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d4b678e9-bd1e-42cd-aaca-6a2b4037c284
+		summarizeBy: none
+		sourceColumn: RETRIEVED_ON
+
+		variation Variation
+			isDefault
+			relationship: 5fa2aeb0-38ee-43a9-aaf9-ae46ce577295
+			defaultHierarchy: LocalDateTable_1bc6f2b7-851c-4538-b159-cdafc5f1e142.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition VW_RESEARCH_COMMUNITY = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/VW_RESEARCH_COMMUNITY.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(EmptyToNull, {{"INSTITUTION_SK", Int64.Type}, {"INSTITUTION_KEY", type text}, {"INSTITUTION_NAME", type text}, {"COUNTRY_CODE", type text}, {"CATEGORY_KEY", type text}, {"CATEGORY_LABEL", type text}, {"PUBLICATION_YEAR", Int64.Type}, {"WORKS", Int64.Type}, {"FRACTIONAL_CREDIT", type number}, {"IS_UNKNOWN_INSTITUTION", type logical}, {"RETRIEVED_ON", type date}}, "en-US")
+				in
+				    Types

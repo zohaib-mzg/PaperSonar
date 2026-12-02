@@ -1,0 +1,41 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["VW_TOPIC_GROWTH","VW_OUTPUT_COVERAGE","VW_CITATION_COHORTS","VW_TOPIC_INTERSECTIONS","VW_RESEARCH_COMMUNITY","VW_CATEGORY_LABEL","VW_RESEARCH_OUTPUT","Publication Year","Source","Output Type","Snapshot Date","Categories A","Categories B","Report Measures","DataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table VW_TOPIC_GROWTH
+ref table VW_OUTPUT_COVERAGE
+ref table VW_CITATION_COHORTS
+ref table VW_TOPIC_INTERSECTIONS
+ref table VW_RESEARCH_COMMUNITY
+ref table VW_CATEGORY_LABEL
+ref table VW_RESEARCH_OUTPUT
+ref table 'Publication Year'
+ref table Source
+ref table 'Output Type'
+ref table 'Snapshot Date'
+ref table 'Categories A'
+ref table 'Categories B'
+ref table 'Report Measures'
+ref table DateTableTemplate_9ba50c4e-6b28-4523-8d66-9bccfc3e0061
+ref table LocalDateTable_2293a1ed-fc9f-48b4-b8ed-e3f4dc784e3b
+ref table LocalDateTable_c7b65bca-7219-4e96-961c-d4285585cdb4
+ref table LocalDateTable_b358a806-cc47-4111-a529-8b778943dafb
+ref table LocalDateTable_a1236e2f-75fd-4277-b0b9-8c35d7b8b4fb
+ref table LocalDateTable_1bc6f2b7-851c-4538-b159-cdafc5f1e142
+ref table LocalDateTable_a3cfb4e7-1fad-41ac-b099-50e77c7fd230
+ref table LocalDateTable_0e41284b-d334-4e9c-88ac-369f99f9cab6
+ref table LocalDateTable_cb618432-4817-4ff9-b08b-db4bf3e4e60a
+ref table LocalDateTable_c62fbac2-3ab5-48fd-9815-f09cfbba5e0e
+ref table LocalDateTable_58322711-746b-4a89-bcca-68e6771a869e
+
+ref cultureInfo en-US

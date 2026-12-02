@@ -1,0 +1,25 @@
+table 'Categories A'
+	lineageTag: 3ed6e34c-d385-4e6f-b0e7-45d0569de770
+
+	column CATEGORY_KEY
+		dataType: string
+		lineageTag: 1fc200b9-3633-4e68-b290-1e9734c98e24
+		summarizeBy: none
+		sourceColumn: CATEGORY_KEY
+
+	column CATEGORY_LABEL
+		dataType: string
+		lineageTag: 933ae33b-4f8e-40cf-8f85-09e90dec80bc
+		summarizeBy: none
+		sourceColumn: CATEGORY_LABEL
+
+	partition 'Categories A' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/Categories_A.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(EmptyToNull, {{"CATEGORY_KEY", type text}, {"CATEGORY_LABEL", type text}}, "en-US")
+				in
+				    Types

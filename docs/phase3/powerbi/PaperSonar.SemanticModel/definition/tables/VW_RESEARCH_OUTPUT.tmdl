@@ -1,0 +1,145 @@
+table VW_RESEARCH_OUTPUT
+	lineageTag: 0894d26c-a322-41d4-bf82-864f0c911ecd
+
+	column OUTPUT_SK
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 244adf3f-33c6-4c8c-b530-43597297987c
+		summarizeBy: sum
+		sourceColumn: OUTPUT_SK
+
+		annotation SummarizationSetBy = Automatic
+
+	column OUTPUT_BK
+		dataType: string
+		lineageTag: 9d4c8f3f-6d29-4219-b32f-b2bc36769de5
+		summarizeBy: none
+		sourceColumn: OUTPUT_BK
+
+	column DOI_NORMALIZED
+		dataType: string
+		lineageTag: 737eb50b-7b3a-451e-94d8-4868392d5d12
+		summarizeBy: none
+		sourceColumn: DOI_NORMALIZED
+
+	column PUBLICATION_YEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: cad986af-2c71-4bb9-8e8f-fe342f4a8c54
+		summarizeBy: none
+		sourceColumn: PUBLICATION_YEAR
+
+	column PUBLICATION_DATE
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b6420547-a7d2-4c7c-a47e-3c83244d66d4
+		summarizeBy: none
+		sourceColumn: PUBLICATION_DATE
+
+		variation Variation
+			isDefault
+			relationship: cc271e00-bcce-4297-8f25-51261b243733
+			defaultHierarchy: LocalDateTable_0e41284b-d334-4e9c-88ac-369f99f9cab6.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OUTPUT_TYPE_NAME
+		dataType: string
+		lineageTag: 85705ac5-a18f-4781-ab1e-55e7a1db839c
+		summarizeBy: none
+		sourceColumn: OUTPUT_TYPE_NAME
+
+	column VENUE_NAME
+		dataType: string
+		lineageTag: 86c4273a-ab6b-4535-b73a-4cd3af9bca2e
+		summarizeBy: none
+		sourceColumn: VENUE_NAME
+
+	column ACCESS_STATUS_NAME
+		dataType: string
+		lineageTag: fd885919-fc47-41d8-b32d-52a781a8a52c
+		summarizeBy: none
+		sourceColumn: ACCESS_STATUS_NAME
+
+	column PRIMARY_SOURCE_NAME
+		dataType: string
+		lineageTag: a5f0d078-6555-41ad-a86d-be47e78918dd
+		summarizeBy: none
+		sourceColumn: PRIMARY_SOURCE_NAME
+
+	column CITED_BY_COUNT
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 56d3cd29-dff0-4a28-ad21-af3c5664f359
+		summarizeBy: sum
+		sourceColumn: CITED_BY_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column OA_IS_OA
+		dataType: boolean
+		lineageTag: d82bd232-a1b8-48ed-9a58-da3f4ff090ca
+		summarizeBy: none
+		sourceColumn: OA_IS_OA
+
+	column CATEGORY_KEY
+		dataType: string
+		lineageTag: a3c05c9d-9bd2-4f67-8c2e-449d14f47566
+		summarizeBy: none
+		sourceColumn: CATEGORY_KEY
+
+	column CATEGORY_LABEL
+		dataType: string
+		lineageTag: b441dc61-94ee-4ada-a062-8524d8861a63
+		summarizeBy: none
+		sourceColumn: CATEGORY_LABEL
+
+	column CATEGORY_SCORE
+		dataType: double
+		formatString: #,##0.0000
+		lineageTag: ad372d77-500d-467f-b36a-64f8a19cc2eb
+		summarizeBy: sum
+		sourceColumn: CATEGORY_SCORE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRST_SEEN_AT
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 1bcdc6e8-28f8-4cab-9ef6-872138d001e1
+		summarizeBy: none
+		sourceColumn: FIRST_SEEN_AT
+
+		variation Variation
+			isDefault
+			relationship: d82d6e13-0f63-454e-a392-acdf97cabc55
+			defaultHierarchy: LocalDateTable_cb618432-4817-4ff9-b08b-db4bf3e4e60a.'Date Hierarchy'
+
+	column LAST_SEEN_AT
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 87f4bf2c-d25e-4003-b395-ed49d48308b6
+		summarizeBy: none
+		sourceColumn: LAST_SEEN_AT
+
+		variation Variation
+			isDefault
+			relationship: 4d056f78-826c-4e42-af26-ed13d23d11b9
+			defaultHierarchy: LocalDateTable_c62fbac2-3ab5-48fd-9815-f09cfbba5e0e.'Date Hierarchy'
+
+	column LAST_BATCH_ID
+		dataType: string
+		lineageTag: a42546be-c9cb-41be-a0bb-fce01a7a7128
+		summarizeBy: none
+		sourceColumn: LAST_BATCH_ID
+
+	partition VW_RESEARCH_OUTPUT = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/VW_RESEARCH_OUTPUT.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(EmptyToNull, {{"OUTPUT_SK", Int64.Type}, {"OUTPUT_BK", type text}, {"DOI_NORMALIZED", type text}, {"PUBLICATION_YEAR", Int64.Type}, {"PUBLICATION_DATE", type date}, {"OUTPUT_TYPE_NAME", type text}, {"VENUE_NAME", type text}, {"ACCESS_STATUS_NAME", type text}, {"PRIMARY_SOURCE_NAME", type text}, {"CITED_BY_COUNT", Int64.Type}, {"OA_IS_OA", type logical}, {"CATEGORY_KEY", type text}, {"CATEGORY_LABEL", type text}, {"CATEGORY_SCORE", type number}, {"FIRST_SEEN_AT", type datetime}, {"LAST_SEEN_AT", type datetime}, {"LAST_BATCH_ID", type text}}, "en-US")
+				in
+				    Types

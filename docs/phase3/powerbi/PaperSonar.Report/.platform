@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PaperSonar"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2a299ba6-3351-456d-8937-ce627660bcce"
+  }
+}

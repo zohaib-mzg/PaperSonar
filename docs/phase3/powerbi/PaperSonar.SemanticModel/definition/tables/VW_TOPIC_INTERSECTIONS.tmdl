@@ -1,0 +1,116 @@
+table VW_TOPIC_INTERSECTIONS
+	lineageTag: 8f4de020-6727-4690-80d0-d80224fecc2f
+
+	column CATEGORY_KEY_A
+		dataType: string
+		lineageTag: 3ffcbe94-e1dc-4e48-ae99-08b552093986
+		summarizeBy: none
+		sourceColumn: CATEGORY_KEY_A
+
+	column CATEGORY_KEY_B
+		dataType: string
+		lineageTag: 89a04139-e365-47a5-b149-d59fdd1892cd
+		summarizeBy: none
+		sourceColumn: CATEGORY_KEY_B
+
+	column JOINT_WORKS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8a5561b2-26c6-4c94-af92-c923929fae1f
+		summarizeBy: sum
+		sourceColumn: JOINT_WORKS
+
+		annotation SummarizationSetBy = Automatic
+
+	column PARENT_WORKS_A
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 117ad836-1ff7-4426-96e1-6da3eaaeeea6
+		summarizeBy: sum
+		sourceColumn: PARENT_WORKS_A
+
+		annotation SummarizationSetBy = Automatic
+
+	column PARENT_WORKS_B
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 7f6a4745-03d1-4cd3-8295-ce57682ff7b0
+		summarizeBy: sum
+		sourceColumn: PARENT_WORKS_B
+
+		annotation SummarizationSetBy = Automatic
+
+	column JOINT_TO_SMALLER_PARENT_RATIO
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a1907145-4d61-475b-acca-92bc44063d54
+		summarizeBy: sum
+		sourceColumn: JOINT_TO_SMALLER_PARENT_RATIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_REPORTABLE
+		dataType: boolean
+		lineageTag: 3b766515-4d32-47d8-8697-90659bc56d77
+		summarizeBy: none
+		sourceColumn: IS_REPORTABLE
+
+	column MIN_PARENT_WORKS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9336d047-b664-41bb-ad39-454e0c3737c3
+		summarizeBy: sum
+		sourceColumn: MIN_PARENT_WORKS
+
+		annotation SummarizationSetBy = Automatic
+
+	column MIN_JOINT_WORKS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b3883b81-fecb-473b-9cd3-b25160580a17
+		summarizeBy: sum
+		sourceColumn: MIN_JOINT_WORKS
+
+		annotation SummarizationSetBy = Automatic
+
+	column RETRIEVED_ON
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 10dbe60a-f548-4db8-818d-6c6f938bf4bd
+		summarizeBy: none
+		sourceColumn: RETRIEVED_ON
+
+		variation Variation
+			isDefault
+			relationship: 098ec404-3773-4216-8983-c282b1b04b15
+			defaultHierarchy: LocalDateTable_a1236e2f-75fd-4277-b0b9-8c35d7b8b4fb.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CATEGORY_A_LABEL
+		dataType: string
+		lineageTag: adf017b9-390c-401b-9af4-d30887b4f4c1
+		summarizeBy: none
+		sourceColumn: CATEGORY_A_LABEL
+
+	column CATEGORY_B_LABEL
+		dataType: string
+		lineageTag: d072d750-5342-467b-b748-47174f124afe
+		summarizeBy: none
+		sourceColumn: CATEGORY_B_LABEL
+
+	partition VW_TOPIC_INTERSECTIONS = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/VW_TOPIC_INTERSECTIONS.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(EmptyToNull, {{"CATEGORY_KEY_A", type text}, {"CATEGORY_KEY_B", type text}, {"JOINT_WORKS", Int64.Type}, {"PARENT_WORKS_A", Int64.Type}, {"PARENT_WORKS_B", Int64.Type}, {"JOINT_TO_SMALLER_PARENT_RATIO", type number}, {"IS_REPORTABLE", type logical}, {"MIN_PARENT_WORKS", Int64.Type}, {"MIN_JOINT_WORKS", Int64.Type}, {"RETRIEVED_ON", type date}}, "en-US"),
+				    Labels = Table.SelectColumns(VW_CATEGORY_LABEL, {"CATEGORY_KEY", "CATEGORY_LABEL"}),
+				    JoinA = Table.NestedJoin(Types, {"CATEGORY_KEY_A"}, Labels, {"CATEGORY_KEY"}, "LabelA", JoinKind.LeftOuter),
+				    ExpandA = Table.ExpandTableColumn(JoinA, "LabelA", {"CATEGORY_LABEL"}, {"CATEGORY_A_LABEL"}),
+				    JoinB = Table.NestedJoin(ExpandA, {"CATEGORY_KEY_B"}, Labels, {"CATEGORY_KEY"}, "LabelB", JoinKind.LeftOuter),
+				    WithLabels = Table.ExpandTableColumn(JoinB, "LabelB", {"CATEGORY_LABEL"}, {"CATEGORY_B_LABEL"})
+				in
+				    WithLabels

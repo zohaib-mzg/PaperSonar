@@ -1,0 +1,109 @@
+table VW_OUTPUT_COVERAGE
+	lineageTag: 11525c5b-a681-424c-b759-31bd28d81d38
+
+	column PRIMARY_SOURCE_NAME
+		dataType: string
+		lineageTag: 4c7ab4d6-195a-48a8-b951-ad456fd7a165
+		summarizeBy: none
+		sourceColumn: PRIMARY_SOURCE_NAME
+
+	column PUBLICATION_YEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bacabe8-3323-4ea9-8ff2-746cee4c17bb
+		summarizeBy: none
+		sourceColumn: PUBLICATION_YEAR
+
+	column OUTPUT_TYPE_NAME
+		dataType: string
+		lineageTag: e6f52fdf-443b-49fb-b651-27ee115aa1fd
+		summarizeBy: none
+		sourceColumn: OUTPUT_TYPE_NAME
+
+	column OUTPUTS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 5e13a3b8-feac-4f66-9ef8-a2656b56a774
+		summarizeBy: sum
+		sourceColumn: OUTPUTS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIZED_OUTPUTS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 7c759679-1f78-449e-86fe-1ae595228e28
+		summarizeBy: sum
+		sourceColumn: CATEGORIZED_OUTPUTS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORY_COVERAGE_RATIO
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8586d0d2-4a65-4f17-90cc-7fdef7b174ff
+		summarizeBy: sum
+		sourceColumn: CATEGORY_COVERAGE_RATIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column OUTPUTS_WITHOUT_DOI
+		dataType: int64
+		formatString: #,##0
+		lineageTag: ae7436ce-b539-44ae-9e7e-5dd19790863c
+		summarizeBy: sum
+		sourceColumn: OUTPUTS_WITHOUT_DOI
+
+		annotation SummarizationSetBy = Automatic
+
+	column OUTPUTS_WITHOUT_VENUE
+		dataType: int64
+		formatString: #,##0
+		lineageTag: efa41489-aa6d-4a93-86b1-e228f10249fc
+		summarizeBy: sum
+		sourceColumn: OUTPUTS_WITHOUT_VENUE
+
+		annotation SummarizationSetBy = Automatic
+
+	column OUTPUTS_WITHOUT_ACCESS_STATUS
+		dataType: int64
+		formatString: #,##0
+		lineageTag: cc303423-82c1-4c8f-88bc-c0584c8b9500
+		summarizeBy: sum
+		sourceColumn: OUTPUTS_WITHOUT_ACCESS_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column KNOWN_ACCESS_RATIO
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4235ebdf-e55a-41d0-aeb4-8653496a62c5
+		summarizeBy: sum
+		sourceColumn: KNOWN_ACCESS_RATIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RETRIEVED_ON
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 403bc531-bf52-4c1b-9654-c613abc9f98f
+		summarizeBy: none
+		sourceColumn: RETRIEVED_ON
+
+		variation Variation
+			isDefault
+			relationship: 638a19f2-c624-4074-b624-cb0dfbfcdcb1
+			defaultHierarchy: LocalDateTable_c7b65bca-7219-4e96-961c-d4285585cdb4.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition VW_OUTPUT_COVERAGE = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/VW_OUTPUT_COVERAGE.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(EmptyToNull, {{"PRIMARY_SOURCE_NAME", type text}, {"PUBLICATION_YEAR", Int64.Type}, {"OUTPUT_TYPE_NAME", type text}, {"OUTPUTS", Int64.Type}, {"CATEGORIZED_OUTPUTS", Int64.Type}, {"CATEGORY_COVERAGE_RATIO", type number}, {"OUTPUTS_WITHOUT_DOI", Int64.Type}, {"OUTPUTS_WITHOUT_VENUE", Int64.Type}, {"OUTPUTS_WITHOUT_ACCESS_STATUS", Int64.Type}, {"KNOWN_ACCESS_RATIO", type number}, {"RETRIEVED_ON", type date}}, "en-US")
+				in
+				    Types

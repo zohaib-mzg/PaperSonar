@@ -1,0 +1,19 @@
+table Source
+	lineageTag: db90dfaa-c0a7-49e8-a162-8d365d74a571
+
+	column PRIMARY_SOURCE_NAME
+		dataType: string
+		lineageTag: cc1f0a5c-2f6d-49ff-96bd-0faa9cf205e8
+		summarizeBy: none
+		sourceColumn: PRIMARY_SOURCE_NAME
+
+	partition Source = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/Source.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(EmptyToNull, {{"PRIMARY_SOURCE_NAME", type text}}, "en-US")
+				in
+				    Types

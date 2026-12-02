@@ -1,0 +1,7 @@
+.pbi/
+*.abf
+*.pbix
+*.tmp
+.env
+.env.*
+Data/VW_*.csv
