@@ -198,6 +198,7 @@ jobs:
 
           echo "Mode $MODE: full is the one-time 100k+ backfill; incremental uses updated-date windows."
           echo "Sources in this run: ${sources[*]}"
+          failed_sources=()
           for source in "${sources[@]}"; do
             args=(--source "$source" --mode "$MODE" --json --no-task)
             if [ -n "${FROM_DATE:-}" ]; then
@@ -213,9 +214,20 @@ jobs:
               args+=(--dry-run)
             fi
             echo "::group::extract $source"
-            python -m runner.cli extract "${args[@]}"
-            echo "::endgroup::"
+            if python -m runner.cli extract "${args[@]}"; then
+              echo "::endgroup::"
+            else
+              status=$?
+              echo "::endgroup::"
+              echo "::error::Extraction failed for source '$source' (exit $status). Continuing with remaining sources."
+              failed_sources+=("$source")
+            fi
           done
+
+          if [ "${#failed_sources[@]}" -gt 0 ]; then
+            echo "::error::Extraction failed for source(s): ${failed_sources[*]}"
+            exit 1
+          fi
 
       - name: Job summary
         if: always()
