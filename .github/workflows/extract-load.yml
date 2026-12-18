@@ -6,15 +6,22 @@ name: extract-load
 # resolution, deduplication, categorization or key assignment happens here.
 
 on:
-  schedule:
-    # Daily incremental extraction. GitHub is the only scheduler; the Snowflake
-    # root has no cron. OpenAlex incremental requires Member+/Partner daily sync;
-    # the guard fails closed for an explicit OpenAlex run and skips OpenAlex in
-    # an all-source run until that entitlement is confirmed. The Snowflake task
-    # graph is drained once after all sources finish loading.
-    - cron: "0 1 * * *"
+  # PAUSED (2026-12-18): Snowflake free credits ended. Scheduled extract-load is disabled.
+  # To resume later: set resume_paused=true on a manual run, then restore the schedule block below.
+  # schedule:
+  #   # Daily incremental extraction. GitHub is the only scheduler; the Snowflake
+  #   # root has no cron. OpenAlex incremental requires Member+/Partner daily sync;
+  #   # the guard fails closed for an explicit OpenAlex run and skips OpenAlex in
+  #   # an all-source run until that entitlement is confirmed. The Snowflake task
+  #   # graph is drained once after all sources finish loading.
+  #   - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
+      resume_paused:
+        description: "Snowflake credits are available again? Set true to run. Keep false while paused."
+        required: true
+        default: false
+        type: boolean
       source:
         description: "Source to extract"
         required: true
@@ -72,6 +79,7 @@ env:
 jobs:
   tests:
     name: lint and deterministic tests
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_paused == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
